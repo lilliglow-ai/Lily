@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Phrases & Collocations – B1+/B2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Lora',serif;background:#F4F9F4;min-height:100vh;padding:28px 18px;color:#1a1a1a}
+.wrap{max-width:780px;margin:0 auto}
+h1{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,36px);font-weight:900;color:#1a3a1a;margin-bottom:4px}
+h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#1a3a1a;margin-bottom:16px;border-bottom:2px solid #d0e8d0;padding-bottom:10px}
+.subtitle{color:#2d7a2d;font-style:italic;font-size:13px;letter-spacing:1px;margin-bottom:5px}
+.desc{color:#666;font-size:14px;margin-bottom:12px}
+.badge{display:inline-block;background:#d6edd6;color:#1a3a1a;border:1px solid #a0cda0;border-radius:4px;font-size:11px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.tab{padding:8px 15px;border-radius:6px;border:2px solid #c0dcc0;background:#fff;color:#555;font-family:'Lora',serif;font-size:13px;cursor:pointer;transition:all .2s}
+.tab.active{background:#1a3a1a;border-color:#1a3a1a;color:#fff}
+.tab.done{background:#d4edda;border-color:#28a745;color:#155724}
+.dots{display:flex;gap:6px;margin:10px 0 24px}
+.dot{width:10px;height:10px;border-radius:50%;background:#c0dcc0;transition:background .3s}
+.dot.active{background:#2d7a2d}
+.dot.done{background:#28a745}
+.card{background:#fff;border-radius:12px;border:1px solid #d0e8d0;padding:26px;box-shadow:0 4px 18px rgba(30,100,30,.07);margin-bottom:20px}
+.task-panel{display:none}.task-panel.active{display:block}
+.instr{font-style:italic;color:#555;font-size:14px;margin-bottom:16px;border-left:3px solid #2d7a2d;padding-left:10px;line-height:1.65}
+/* reference */
+.ref-group{margin-bottom:20px}
+.ref-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#fff;background:#1a3a1a;padding:5px 13px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.ref-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ref-table th{background:#2d7a2d;color:#fff;padding:7px 12px;text-align:left}
+.ref-table td{padding:7px 12px;border-bottom:1px solid #e8f5e8;vertical-align:top;line-height:1.6}
+.ref-table tr:nth-child(even) td{background:#f4fbf4}
+.phrase{color:#2d7a2d;font-weight:700}
+.uk{color:#888;font-size:12px;font-style:italic}
+/* match */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.pill{border:2px solid #c0dcc0;border-radius:8px;padding:7px 12px;margin-bottom:7px;font-family:'Lora',serif;font-size:13.5px;cursor:pointer;transition:all .15s;background:#fff;display:block;width:100%;text-align:left;line-height:1.4}
+.pill.selected{border-color:#f0a500;background:#fff8e1}
+.pill.correct{border-color:#28a745;background:#d4edda;color:#155724;cursor:default}
+.pill.wrong{border-color:#dc3545;background:#f8d7da}
+/* fill */
+.q-row{margin-bottom:13px;font-size:15px;line-height:2.1;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.q-num{font-size:11px;background:#2d7a2d;color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:2px}
+select,input[type=text]{border:2px solid #b0d4b0;border-radius:6px;padding:4px 9px;font-family:'Lora',serif;font-size:14px;background:#f4fbf4;color:#1a3a1a}
+select.correct,input.correct{border-color:#28a745;background:#d4edda}
+select.wrong,input.wrong{border-color:#dc3545;background:#f8d7da}
+.hint{color:#dc3545;font-size:12.5px;white-space:nowrap}
+.ok{color:#28a745;font-size:13px}
+/* context cards */
+.ctx-card{border:1px solid #d0e8d0;border-radius:8px;padding:14px 16px;margin-bottom:14px;background:#f9fdf9}
+.ctx-situation{font-size:13px;color:#555;font-style:italic;margin-bottom:8px;border-left:3px solid #2d7a2d;padding-left:8px}
+.ctx-q{font-size:15px;margin-bottom:6px}
+.ctx-opts{display:flex;flex-wrap:wrap;gap:7px}
+.ctx-btn{padding:6px 14px;border-radius:20px;border:2px solid #b0d4b0;background:#fff;font-family:'Lora',serif;font-size:13.5px;cursor:pointer;transition:all .15s;color:#1a3a1a}
+.ctx-btn:hover{background:#d6edd6}
+.ctx-btn.correct{background:#d4edda;border-color:#28a745;color:#155724;pointer-events:none}
+.ctx-btn.wrong{background:#f8d7da;border-color:#dc3545;color:#dc3545;pointer-events:none}
+.ctx-feedback{font-size:13px;margin-top:7px;font-style:italic;color:#555;display:none}
+.ctx-feedback.show{display:block}
+/* join */
+.join-row{margin-bottom:18px;font-size:14.5px}
+.join-label{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#2d7a2d;font-weight:600;margin-bottom:4px}
+.join-given{background:#f4fbf4;border-left:3px solid #2d7a2d;padding:7px 12px;border-radius:0 6px 6px 0;margin-bottom:6px;font-style:italic;line-height:1.6}
+.join-phrase{display:inline-block;background:#1a3a1a;color:#fff;border-radius:4px;padding:2px 9px;font-size:13px}
+textarea{width:100%;border:2px solid #b0d4b0;border-radius:8px;padding:8px 12px;font-family:'Lora',serif;font-size:14px;resize:vertical;background:#f4fbf4;min-height:52px}
+textarea.revealed{border-color:#28a745;background:#edfaed}
+.model-ans{font-size:13px;color:#155724;background:#d4edda;border-radius:6px;padding:8px 13px;margin-top:6px;font-style:italic;display:none;line-height:1.6}
+.model-ans.show{display:block}
+.small-btn{background:#f0f7f0;color:#2d7a2d;border:1px solid #a0cda0;border-radius:5px;padding:4px 11px;font-size:12px;cursor:pointer;font-family:'Lora',serif}
+/* btn */
+.btn{margin-top:16px;background:#1a3a1a;color:#fff;border:none;border-radius:8px;padding:10px 22px;font-family:'Lora',serif;font-size:14px;cursor:pointer;letter-spacing:.4px;transition:background .2s}
+.btn:hover{background:#2d5a2d}
+.score-msg{margin-top:13px;padding:10px 15px;border-radius:8px;font-size:14px;font-style:italic}
+.score-msg.good{background:#d4edda;color:#155724}
+.score-msg.bad{background:#fff3cd;color:#856404}
+.cat-tag{font-size:10px;background:#d6edd6;color:#1a3a1a;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="subtitle">Vocabulary Practice · Phrases & Collocations</p>
+  <h1>Time, Day & Verb Phrases <span class="badge">B1+/B2</span></h1>
+  <p class="desc">3 groups · 40+ phrases · 5 tasks</p>
+  <div class="dots" id="dots"></div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTask(0)">📋 Reference</button>
+    <button class="tab" onclick="showTask(1)">🎯 Match</button>
+    <button class="tab" onclick="showTask(2)">✏️ Choose</button>
+    <button class="tab" onclick="showTask(3)">🧩 Context</button>
+    <button class="tab" onclick="showTask(4)">✍️ Translate</button>
+  </div>
+
+  <!-- ══ TASK 0: REFERENCE ══════════════════════════════════════════════════ -->
+  <div class="card task-panel active" id="task-0">
+    <h2>📋 Phrases Reference</h2>
+    <p class="instr">Study all three groups. Return here any time during the other tasks.</p>
+
+    <div class="ref-group">
+      <div class="ref-title">A — Time Phrases</div>
+      <table class="ref-table">
+        <tr><th>Phrase</th><th>Ukrainian</th><th>Example</th></tr>
+        <tr><td><span class="phrase">in this day and age</span></td><td><span class="uk">у наш час</span></td><td>In this day and age, everyone has a smartphone.</td></tr>
+        <tr><td><span class="phrase">day by day</span></td><td><span class="uk">день за днем</span></td><td>Day by day, his English is improving.</td></tr>
+        <tr><td><span class="phrase">day after day</span></td><td><span class="uk">день у день</span></td><td>She practised day after day until she was perfect.</td></tr>
+        <tr><td><span class="phrase">all year round</span></td><td><span class="uk">цілий рік</span></td><td>The café is open all year round.</td></tr>
+        <tr><td><span class="phrase">year after year</span></td><td><span class="uk">рік за роком</span></td><td>Year after year, they return to the same beach.</td></tr>
+        <tr><td><span class="phrase">at this time of the year</span></td><td><span class="uk">у цю пору року</span></td><td>At this time of the year, the parks are beautiful.</td></tr>
+        <tr><td><span class="phrase">for a period of time</span></td><td><span class="uk">протягом певного часу</span></td><td>She lived in Paris for a period of time.</td></tr>
+        <tr><td><span class="phrase">from time to time</span></td><td><span class="uk">час від часу</span></td><td>I go to the cinema from time to time.</td></tr>
+        <tr><td><span class="phrase">for the first time</span></td><td><span class="uk">вперше</span></td><td>It was the first time she'd seen snow.</td></tr>
+        <tr><td><span class="phrase">at the right time</span></td><td><span class="uk">в потрібний момент</span></td><td>You called at exactly the right time.</td></tr>
+        <tr><td><span class="phrase">in sb's free time</span></td><td><span class="uk">у вільний час</span></td><td>In her free time, she paints.</td></tr>
+        <tr><td><span class="phrase">in no time</span></td><td><span class="uk">дуже швидко / миттєво</span></td><td>She finished the test in no time.</td></tr>
+        <tr><td><span class="phrase">have no time for</span></td><td><span class="uk">не мати часу на</span></td><td>I have no time for gossip.</td></tr>
+        <tr><td><span class="phrase">take time off work</span></td><td><span class="uk">взяти відпустку / відгул</span></td><td>He took time off work to look after his son.</td></tr>
+      </table>
+    </div>
+
+    <div class="ref-group">
+      <div class="ref-title">B — Collocations with DAY / TIME</div>
+      <table class="ref-table">
+        <tr><th>Phrase</th><th>Ukrainian</th><th>Example</th></tr>
+        <tr><td><span class="phrase">the other day</span></td><td><span class="uk">нещодавно (днями)</span></td><td>I saw Tom the other day at the market.</td></tr>
+        <tr><td><span class="phrase">all day long</span></td><td><span class="uk">цілий день</span></td><td>It rained all day long.</td></tr>
+        <tr><td><span class="phrase">call it a day</span></td><td><span class="uk">закінчити роботу на сьогодні</span></td><td>It's 6 pm — let's call it a day.</td></tr>
+        <tr><td><span class="phrase">at times</span></td><td><span class="uk">інколи</span></td><td>At times, city life can be very stressful.</td></tr>
+        <tr><td><span class="phrase">on time</span></td><td><span class="uk">вчасно (точно за розкладом)</span></td><td>The train arrived on time.</td></tr>
+        <tr><td><span class="phrase">in time</span></td><td><span class="uk">вчасно (не запізно)</span></td><td>We arrived just in time for the show.</td></tr>
+        <tr><td><span class="phrase">pass the time</span></td><td><span class="uk">вбивати час</span></td><td>I read to pass the time at the airport.</td></tr>
+        <tr><td><span class="phrase">ahead of its time</span></td><td><span class="uk">випереджати свій час</span></td><td>That invention was ahead of its time.</td></tr>
+        <tr><td><span class="phrase">time and time again</span></td><td><span class="uk">знову і знову</span></td><td>I've told him time and time again.</td></tr>
+        <tr><td><span class="phrase">for the time being</span></td><td><span class="uk">поки що</span></td><td>For the time being, we'll stay here.</td></tr>
+      </table>
+    </div>
+
+    <div class="ref-group">
+      <div class="ref-title">C — Verb Phrases (keep / catch / run / hold)</div>
+      <table class="ref-table">
+        <tr><th>Phrase</th><th>Ukrainian</th><th>Example</th></tr>
+        <tr><td><span class="phrase">be caught in the act</span></td><td><span class="uk">бути спійманим на гарячому</span></td><td>The thief was caught in the act.</td></tr>
+        <tr><td><span class="phrase">keep an eye on</span></td><td><span class="uk">наглядати за кимось</span></td><td>Can you keep an eye on my bag?</td></tr>
+        <tr><td><span class="phrase">catch someone's attention</span></td><td><span class="uk">привернути чиюсь увагу</span></td><td>The bright poster caught my attention.</td></tr>
+        <tr><td><span class="phrase">run in the family</span></td><td><span class="uk">передаватися в родині</span></td><td>Musical talent runs in the family.</td></tr>
+        <tr><td><span class="phrase">keep someone company</span></td><td><span class="uk">складати компанію</span></td><td>I'll keep you company while you wait.</td></tr>
+        <tr><td><span class="phrase">keep in touch</span></td><td><span class="uk">підтримувати зв'язок</span></td><td>Let's keep in touch after the course.</td></tr>
+        <tr><td><span class="phrase">run a business</span></td><td><span class="uk">вести бізнес</span></td><td>She runs a small bakery.</td></tr>
+        <tr><td><span class="phrase">keep a promise</span></td><td><span class="uk">дотримуватися обіцянки</span></td><td>Always keep a promise you make.</td></tr>
+        <tr><td><span class="phrase">catch one's breath</span></td><td><span class="uk">перевести подих</span></td><td>Let me sit down and catch my breath.</td></tr>
+        <tr><td><span class="phrase">keep in mind</span></td><td><span class="uk">мати на увазі</span></td><td>Keep in mind that the exam is on Friday.</td></tr>
+        <tr><td><span class="phrase">hold one's breath</span></td><td><span class="uk">затамувати подих</span></td><td>She held her breath under water.</td></tr>
+        <tr><td><span class="phrase">catch the bus</span></td><td><span class="uk">встигнути на автобус</span></td><td>Run! We might catch the bus!</td></tr>
+        <tr><td><span class="phrase">keep a secret</span></td><td><span class="uk">зберігати секрет</span></td><td>Can you keep a secret?</td></tr>
+        <tr><td><span class="phrase">hold hands</span></td><td><span class="uk">триматися за руки</span></td><td>They walked along the beach holding hands.</td></tr>
+      </table>
+    </div>
+    <button class="btn" onclick="showTask(1)">Start practising →</button>
+  </div>
+
+  <!-- ══ TASK 1: MATCH phrase ↔ Ukrainian ═══════════════════════════════════ -->
+  <div class="card task-panel" id="task-1">
+    <h2>🎯 Match phrase to Ukrainian meaning</h2>
+    <p class="instr">Click a <strong>phrase</strong> on the left, then click its <strong>Ukrainian meaning</strong> on the right.</p>
+    <div id="match-set-btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
+    <div class="two-col" id="match-grid"></div>
+    <div id="match-msg"></div>
+  </div>
+
+  <!-- ══ TASK 2: CHOOSE ═════════════════════════════════════════════════════ -->
+  <div class="card task-panel" id="task-2">
+    <h2>✏️ Choose the correct phrase</h2>
+    <p class="instr">Select the best phrase to complete each sentence.</p>
+    <div id="choose-qs"></div>
+    <button class="btn" onclick="checkChoose()">Check answers</button>
+    <div id="choose-msg"></div>
+  </div>
+
+  <!-- ══ TASK 3: CONTEXT ════════════════════════════════════════════════════ -->
+  <div class="card task-panel" id="task-3">
+    <h2>🧩 What would you say?</h2>
+    <p class="instr">Read each situation and choose the phrase that fits best.</p>
+    <div id="ctx-qs"></div>
+    <div id="ctx-msg"></div>
+  </div>
+
+  <!-- ══ TASK 4: TRANSLATE (UA → EN) ═══════════════════════════════════════ -->
+  <div class="card task-panel" id="task-4">
+    <h2>✍️ Translate into English</h2>
+    <p class="instr">Read the Ukrainian sentence and write it in English using one of the phrases you studied. Click <strong>Model answer</strong> to check.</p>
+    <div id="trans-qs"></div>
+  </div>
+</div>
+
+<script>
+let currentTask=0, completed=new Set();
+function updateDots(){
+  const el=document.getElementById('dots');el.innerHTML='';
+  [0,1,2,3,4].forEach(i=>{
+    const d=document.createElement('div');
+    d.className='dot'+(completed.has(i)?' done':'')+(i===currentTask&&!completed.has(i)?' active':'');
+    el.appendChild(d);
+  });
+}
+function showTask(n){
+  document.querySelectorAll('.task-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+  document.querySelectorAll('.tab').forEach((t,i)=>{t.classList.remove('active');if(i===n)t.classList.add('active');});
+  currentTask=n;updateDots();
+}
+function markDone(n){completed.add(n);document.querySelectorAll('.tab')[n].classList.add('done');updateDots();}
+
+// ── MATCH DATA (3 sets of 8) ──────────────────────────────────────────────────
+const matchSets = [
+  {
+    label:"A: Time Phrases",
+    pairs:[
+      {phrase:"in this day and age",    uk:"у наш час"},
+      {phrase:"from time to time",      uk:"час від часу"},
+      {phrase:"in no time",             uk:"дуже швидко / миттєво"},
+      {phrase:"day by day",             uk:"день за днем"},
+      {phrase:"all year round",         uk:"цілий рік"},
+      {phrase:"take time off work",     uk:"взяти відпустку / відгул"},
+      {phrase:"for the first time",     uk:"вперше"},
+      {phrase:"have no time for",       uk:"не мати часу на"},
+    ]
+  },
+  {
+    label:"B: Day/Time Collocations",
+    pairs:[
+      {phrase:"the other day",          uk:"нещодавно (днями)"},
+      {phrase:"call it a day",          uk:"закінчити роботу на сьогодні"},
+      {phrase:"on time",                uk:"вчасно (точно за розкладом)"},
+      {phrase:"in time",                uk:"вчасно (не запізно)"},
+      {phrase:"ahead of its time",      uk:"випереджати свій час"},
+      {phrase:"time and time again",    uk:"знову і знову"},
+      {phrase:"for the time being",     uk:"поки що"},
+      {phrase:"pass the time",          uk:"вбивати час"},
+    ]
+  },
+  {
+    label:"C: Verb Phrases",
+    pairs:[
+      {phrase:"keep an eye on",         uk:"наглядати за кимось"},
+      {phrase:"catch someone's attention",uk:"привернути чиюсь увагу"},
+      {phrase:"run in the family",      uk:"передаватися в родині"},
+      {phrase:"keep in touch",          uk:"підтримувати зв'язок"},
+      {phrase:"catch one's breath",     uk:"перевести подих"},
+      {phrase:"hold one's breath",      uk:"затамувати подих"},
+      {phrase:"keep a secret",          uk:"зберігати секрет"},
+      {phrase:"run a business",         uk:"вести бізнес"},
+    ]
+  }
+];
+
+let matchSel={phrase:null,uk:null}, matchDone={}, currentSet=0;
+
+function buildMatchSet(si){
+  currentSet=si;
+  matchSel={phrase:null,uk:null}; matchDone={};
+  document.getElementById('match-msg').innerHTML='';
+  const grid=document.getElementById('match-grid'); grid.innerHTML='';
+  const pairs=matchSets[si].pairs;
+  const shuffledUk=[...pairs.map(p=>p.uk)].sort(()=>Math.random()-.5);
+  const L=document.createElement('div'), R=document.createElement('div');
+  pairs.forEach(p=>{
+    const b=document.createElement('button');
+    b.className='pill';b.id='mw-'+p.phrase.replace(/\s/g,'_');b.textContent=p.phrase;
+    b.onclick=()=>selWord(p.phrase,si); L.appendChild(b);
+  });
+  shuffledUk.forEach((u,i)=>{
+    const b=document.createElement('button');
+    b.className='pill';b.id='mu-'+i;b.dataset.uk=u;
+    b.textContent=u;b.style.fontSize='13px';
+    b.onclick=()=>selUk(u,i,si); R.appendChild(b);
+  });
+  grid.appendChild(L);grid.appendChild(R);
+  // store shuffled for index lookup
+  grid.dataset.shuffled=JSON.stringify(shuffledUk);
+}
+
+function selWord(w,si){
+  const id='mw-'+w.replace(/\s/g,'_');
+  if(matchDone[w])return;
+  matchSel.phrase=w;
+  document.querySelectorAll('[id^="mw-"]').forEach(b=>{if(!matchDone[b.id.replace('mw-','').replace(/_/g,' ')])b.classList.remove('selected');});
+  document.getElementById(id).classList.add('selected');
+  if(matchSel.uk!==null)tryMatchNew(si);
+}
+function selUk(u,i,si){
+  if(Object.values(matchDone).includes(u))return;
+  matchSel.uk=u;
+  document.querySelectorAll('[id^="mu-"]').forEach(b=>{if(!Object.values(matchDone).includes(b.dataset.uk))b.classList.remove('selected');});
+  document.getElementById('mu-'+i).classList.add('selected');
+  if(matchSel.phrase!==null)tryMatchNew(si);
+}
+function tryMatchNew(si){
+  const {phrase,uk}=matchSel;
+  const pairs=matchSets[si].pairs;
+  const correct=pairs.find(p=>p.phrase===phrase)?.uk===uk;
+  const wEl=document.getElementById('mw-'+phrase.replace(/\s/g,'_'));
+  const shuffled=JSON.parse(document.getElementById('match-grid').dataset.shuffled);
+  const uIdx=shuffled.indexOf(uk);
+  const uEl=document.getElementById('mu-'+uIdx);
+  if(correct){
+    matchDone[phrase]=uk;
+    wEl.classList.remove('selected');wEl.classList.add('correct');
+    uEl.classList.remove('selected');uEl.classList.add('correct');
+    matchSel={phrase:null,uk:null};
+    if(Object.keys(matchDone).length===pairs.length){
+      document.getElementById('match-msg').innerHTML='<div class="score-msg good">🎉 All matched! Well done!</div>';
+      if(si===2) markDone(1);
+    }
+  } else {
+    wEl.classList.add('wrong');uEl.classList.add('wrong');
+    setTimeout(()=>{wEl.classList.remove('selected','wrong');uEl.classList.remove('selected','wrong');matchSel={phrase:null,uk:null};},750);
+  }
+}
+
+// build set buttons
+const setBtns=document.getElementById('match-set-btns');
+matchSets.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='small-btn';b.textContent=s.label;
+  b.onclick=()=>{buildMatchSet(i);document.querySelectorAll('#match-set-btns .small-btn').forEach(x=>x.style.background='');b.style.background='#d6edd6';};
+  setBtns.appendChild(b);
+});
+buildMatchSet(0);
+document.querySelector('#match-set-btns .small-btn').style.background='#d6edd6';
+
+// ── CHOOSE DATA ───────────────────────────────────────────────────────────────
+const chooseQs = [
+  {pre:"We were just about to give up when she arrived at",   blank:"the right time",       post:".",        opts:["the right time","no time","time and time again","all day long"]},
+  {pre:"I read a book to",                                    blank:"pass the time",         post:"at the airport.",opts:["pass the time","call it a day","keep in touch","catch my breath"]},
+  {pre:"That scientist was completely",                       blank:"ahead of his time",     post:"— nobody understood his ideas.",opts:["ahead of his time","in no time","at times","for the time being"]},
+  {pre:"She",                                                 blank:"runs a business",       post:"from home selling handmade jewellery.",opts:["runs a business","keeps a secret","holds hands","catches the bus"]},
+  {pre:"The advertisement really",                           blank:"caught my attention",   post:"because of its unusual colours.",opts:["caught my attention","kept an eye on me","ran in the family","held my breath"]},
+  {pre:"I've told you",                                      blank:"time and time again",   post:"not to leave the door open!",opts:["time and time again","from time to time","for the first time","at this time of the year"]},
+  {pre:"Could you",                                          blank:"keep an eye on",        post:"my suitcase while I get a coffee?",opts:["keep an eye on","keep in touch with","keep a promise about","hold hands with"]},
+  {pre:"The thieves were",                                   blank:"caught in the act",     post:"while trying to break into the car.",opts:["caught in the act","catching the bus","running in the family","holding their breath"]},
+  {pre:"Let's",                                              blank:"call it a day",         post:"— we've been working for eight hours.",opts:["call it a day","pass the time","keep a secret","run a business"]},
+  {pre:"It was raining",                                     blank:"all day long",          post:"so we stayed inside.",opts:["all day long","day after day","from time to time","for a period of time"]},
+  {pre:"We need to leave now",                               blank:"in time",               post:"to get good seats.",opts:["in time","on time","at times","in no time"]},
+  {pre:"The bus left exactly",                               blank:"on time",               post:"— not a minute late.",opts:["on time","in time","in no time","at this time of the year"]},
+  {pre:"For now, just",                                      blank:"keep in mind",          post:"that the deadline is Monday.",opts:["keep in mind","keep a secret","keep in touch","keep someone company"]},
+  {pre:"Musical ability seems to",                           blank:"run in the family",     post:"— her mother and grandmother were both singers.",opts:["run in the family","run a business","catch one's breath","hold hands"]},
+  {pre:"After the long run, he stopped to",                  blank:"catch his breath",      post:".",opts:["catch his breath","hold his breath","keep his secret","run his business"]},
+];
+
+const chooseC=document.getElementById('choose-qs');
+chooseQs.forEach((q,i)=>{
+  const row=document.createElement('div');row.className='q-row';
+  const opts=[...q.opts].sort(()=>Math.random()-.5);
+  row.innerHTML=`<span class="q-num">${i+1}</span>
+    ${q.pre?`<span>${q.pre}</span>`:''}
+    <select id="cq-${i}"><option value="">— choose —</option>
+    ${opts.map(o=>`<option value="${o}">${o}</option>`).join('')}</select>
+    <span id="ch-${i}"></span>
+    <span>${q.post}</span>`;
+  chooseC.appendChild(row);
+});
+function checkChoose(){
+  let sc=0;
+  chooseQs.forEach((q,i)=>{
+    const sel=document.getElementById('cq-'+i);
+    const hint=document.getElementById('ch-'+i);
+    sel.disabled=true;
+    if(sel.value===q.blank){sel.className='correct';hint.innerHTML='<span class="ok">✓</span>';sc++;}
+    else{sel.className='wrong';hint.innerHTML=`<span class="hint">✗ → ${q.blank}</span>`;}
+  });
+  const msg=document.getElementById('choose-msg');
+  if(sc===chooseQs.length){msg.innerHTML='<div class="score-msg good">🎉 Perfect score!</div>';markDone(2);}
+  else msg.innerHTML=`<div class="score-msg bad">Score: ${sc}/${chooseQs.length}</div>`;
+}
+
+// ── CONTEXT DATA ──────────────────────────────────────────────────────────────
+const ctxQs = [
+  {
+    situation:"Your colleague looks exhausted after running up the stairs. What do you say?",
+    question:"Which phrase fits?",
+    opts:["Take your time.","Catch your breath!","Hold your breath!","Keep in touch!"],
+    correct:"Catch your breath!",
+    feedback:"'Catch your breath' = перевести подих — perfect here!"
+  },
+  {
+    situation:"You've been working all day and it's now 7pm. Your boss says it's time to stop.",
+    question:"What does your boss say?",
+    opts:["Let's pass the time.","Let's call it a day!","Let's keep a secret.","Let's run a business."],
+    correct:"Let's call it a day!",
+    feedback:"'Call it a day' = закінчити роботу на сьогодні."
+  },
+  {
+    situation:"You are leaving after a great course. You want to stay in contact with your classmates.",
+    question:"What do you say?",
+    opts:["Let's hold hands.","Let's keep a promise.","Let's keep in touch!","Let's run in the family."],
+    correct:"Let's keep in touch!",
+    feedback:"'Keep in touch' = підтримувати зв'язок — the natural phrase here."
+  },
+  {
+    situation:"You're watching an exciting film and waiting to see what happens next.",
+    question:"What are you doing?",
+    opts:["Holding your breath","Catching your breath","Keeping a secret","Passing the time"],
+    correct:"Holding your breath",
+    feedback:"'Hold your breath' = затамувати подих — also used figuratively for suspense!"
+  },
+  {
+    situation:"You see a beautiful red dress in a shop window. It makes you stop and look.",
+    question:"What did the dress do?",
+    opts:["Kept your company","Ran in your family","Caught your attention","Kept you in mind"],
+    correct:"Caught your attention",
+    feedback:"'Catch someone's attention' = привернути увагу."
+  },
+  {
+    situation:"The concert was supposed to start at 8pm and it did — exactly at 8pm.",
+    question:"The concert started…",
+    opts:["in time","on time","in no time","ahead of its time"],
+    correct:"on time",
+    feedback:"'On time' = точно за розкладом. 'In time' means before it's too late — a different meaning!"
+  },
+  {
+    situation:"You finished a difficult task much faster than expected.",
+    question:"You finished…",
+    opts:["from time to time","day after day","in no time","at this time of the year"],
+    correct:"in no time",
+    feedback:"'In no time' = дуже швидко / миттєво."
+  },
+  {
+    situation:"A friend tells you something private and asks you not to tell anyone.",
+    question:"They're asking you to…",
+    opts:["keep a promise","keep a secret","keep in mind","keep someone company"],
+    correct:"keep a secret",
+    feedback:"'Keep a secret' = зберігати секрет."
+  },
+];
+
+let ctxScore=0, ctxAnswered=0;
+const ctxC=document.getElementById('ctx-qs');
+ctxQs.forEach((q,i)=>{
+  const div=document.createElement('div');div.className='ctx-card';
+  div.innerHTML=`<div class="ctx-situation">💬 ${q.situation}</div>
+    <div class="ctx-q">${q.question}</div>
+    <div class="ctx-opts" id="ctxo-${i}">
+      ${q.opts.map(o=>`<button class="ctx-btn" onclick="checkCtx(${i},'${o.replace(/'/g,"\\'")}',this)">${o}</button>`).join('')}
+    </div>
+    <div class="ctx-feedback" id="ctxf-${i}">${q.feedback}</div>`;
+  ctxC.appendChild(div);
+});
+function checkCtx(i,choice,btn){
+  const q=ctxQs[i];
+  const correct=choice===q.correct;
+  btn.classList.add(correct?'correct':'wrong');
+  if(!correct){
+    // highlight correct
+    document.querySelectorAll(`#ctxo-${i} .ctx-btn`).forEach(b=>{if(b.textContent===q.correct)b.classList.add('correct');});
+  }
+  document.querySelectorAll(`#ctxo-${i} .ctx-btn`).forEach(b=>b.onclick=null);
+  document.getElementById('ctxf-'+i).classList.add('show');
+  ctxAnswered++;
+  if(correct) ctxScore++;
+  if(ctxAnswered===ctxQs.length){
+    document.getElementById('ctx-msg').innerHTML=ctxScore===ctxQs.length
+      ?'<div class="score-msg good">🎉 All correct! Excellent!</div>'
+      :`<div class="score-msg bad">Score: ${ctxScore}/${ctxQs.length}</div>`;
+    if(ctxScore>=6) markDone(3);
+  }
+}
+
+// ── TRANSLATE DATA ────────────────────────────────────────────────────────────
+const transQs = [
+  {uk:"У наш час більшість людей купують речі онлайн.",                            model:"In this day and age, most people buy things online."},
+  {uk:"Я бачив його днями в супермаркеті.",                                         model:"I saw him the other day at the supermarket."},
+  {uk:"Вона вела маленький бізнес із продажу домашнього варення.",                  model:"She ran a small business selling homemade jam."},
+  {uk:"Мені потрібно перевести подих — я щойно пробіг три кілометри!",             model:"I need to catch my breath — I just ran three kilometres!"},
+  {uk:"Він намагається підтримувати зв'язок з друзями зі школи.",                   model:"He tries to keep in touch with his friends from school."},
+  {uk:"Ця технологія значно випередила свій час.",                                   model:"This technology was far ahead of its time."},
+  {uk:"Поки що будемо зустрічатися онлайн.",                                        model:"For the time being, we'll meet online."},
+  {uk:"Мене попросили наглядати за дітьми, поки батьки були відсутні.",             model:"I was asked to keep an eye on the children while the parents were away."},
+  {uk:"Вони йшли вздовж річки, тримаючись за руки.",                               model:"They walked along the river holding hands."},
+  {uk:"Я взяв відгул, щоб побути зі своєю сім'єю.",                               model:"I took time off work to spend time with my family."},
+];
+
+const transC=document.getElementById('trans-qs');
+transQs.forEach((q,i)=>{
+  const div=document.createElement('div');div.className='join-row';
+  div.innerHTML=`<div class="join-label">Sentence ${i+1}</div>
+    <div class="join-given">🇺🇦 ${q.uk}</div>
+    <textarea id="tq-${i}" placeholder="Write the English sentence here…"></textarea>
+    <div style="margin-top:6px;display:flex;gap:8px;align-items:center">
+      <button class="small-btn" onclick="revealTrans(${i})">Model answer</button>
+    </div>
+    <div class="model-ans" id="tm-${i}">✅ ${q.model}</div>`;
+  transC.appendChild(div);
+});
+let transRevealed=0;
+function revealTrans(i){
+  document.getElementById('tq-'+i).classList.add('revealed');
+  document.getElementById('tm-'+i).classList.add('show');
+  transRevealed++;
+  if(transRevealed===transQs.length) markDone(4);
+}
+
+updateDots();
+</script>
+</body>
+</html>
